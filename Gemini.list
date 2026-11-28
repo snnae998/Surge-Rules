@@ -48,6 +48,9 @@ DOMAIN-SUFFIX,bard.google.com
 DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
+# 以下两条来自实测流量（2026-11-29）：SukkaW 列表里没有，旧规则也对不上
+DOMAIN,gemini.gstatic.com
+DOMAIN,geminiweb-pa.clients6.google.com
 
 # > Google Gemini Notebook / NotebookLM
 DOMAIN-SUFFIX,notebook.google
