@@ -1,7 +1,15 @@
-# Google Gemini 分流规则（仅 Gemini 部分，Surge .list 格式）
-# 来源：SukkaW AI Suite（dler-io/Rules 镜像，2026-11-28 核实为最新）
-# 用法（Surge）：作为 Rule Set 引用，策略组指向你想用的出口；必须放在通用 Google 规则之前
-# 注意：Gemini 网页、API、登录鉴权要走同一个出口，否则会出现“登录成功、对话报地区不支持”
+# NAME: Gemini
+# UPDATED: 2026-11-28
+# DESCRIPTION: Google Gemini / AI Studio / Antigravity / NotebookLM / 登录鉴权全量精准分流
+
+# > Google Gemini 核心网页与接口
+DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
+DOMAIN-SUFFIX,bard.google.com
+DOMAIN-SUFFIX,gemini.google
+DOMAIN-SUFFIX,gemini.google.com
+DOMAIN,gemini.gstatic.com
+DOMAIN,geminiweb-pa.clients6.google.com
+DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
 
 # > Google AI Studio
 DOMAIN,ai.google.dev
@@ -41,16 +49,6 @@ DOMAIN,aida.googleapis.com
 # > Google DeepMind
 DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,deepmind.google
-
-# > Google Gemini
-DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
-DOMAIN-SUFFIX,bard.google.com
-DOMAIN-SUFFIX,gemini.google
-DOMAIN-SUFFIX,gemini.google.com
-DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
-# 以下两条来自实测流量（2026-11-29）：SukkaW 列表里没有，旧规则也对不上
-DOMAIN,gemini.gstatic.com
-DOMAIN,geminiweb-pa.clients6.google.com
 
 # > Google Gemini Notebook / NotebookLM
 DOMAIN-SUFFIX,notebook.google
@@ -102,7 +100,7 @@ DOMAIN-SUFFIX,opal.google
 DOMAIN-SUFFIX,opal.google.com
 DOMAIN-SUFFIX,opal.withgoogle.com
 
-# > 登录与鉴权（和上面走同一个出口，否则登录成功也报地区不支持）
+# > 登录与鉴权（保持与 Gemini 同一出口）
 DOMAIN,accounts.google.com
 DOMAIN,oauth2.googleapis.com
 DOMAIN,codeassist.google.com
